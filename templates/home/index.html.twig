@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+    <h1>Останні пости</h1>
+    <ul>
+        {% for post in posts %}
+            <li><strong>{{ post.main }}</strong><br>{{ post.body|u.truncate(100, '...') }}</li>
+        {% else %}
+            <li>Ще немає постів.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
